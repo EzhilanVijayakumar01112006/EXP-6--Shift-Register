@@ -20,6 +20,7 @@ else Q <= {Q[2:0], sin};   // shift left, sin enters at LSB
 Serial output: sout = Q[3]   (the bit about to be shifted out)
 
 ## Design / RTL Program
+```
 // gedit shift_reg.v
 module shift_reg (
 input wire clk, // clock
@@ -36,9 +37,11 @@ Q <= {Q[2:0], sin}; // shift left, sin enters at LSB
 end
 assign sout = Q[3];
 endmodule
+```
 
 
 #Testbench Program
+```
 // gedit tb6.v
 module tb6;
 reg clk, rst, sin;
@@ -79,6 +82,7 @@ rst = 1; sin = 0;
 #20 $finish;
 end
 endmodule
+```
 
 
 
